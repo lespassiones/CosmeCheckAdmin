@@ -16,7 +16,7 @@ import "server-only";
 import { cache } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { supabaseServer, supabaseAdmin } from "./supabase";
+import { supabaseServer } from "./supabase";
 
 function getAdminEmails(): string[] {
   const raw = process.env.ADMIN_EMAILS ?? "";
@@ -61,15 +61,31 @@ export async function requireAdmin(): Promise<{ id: string; email: string }> {
  * "Has at least one admin already signed up?" — used by the sign-up flow
  * to lock down further enrollment after the first install.
  *
- * Counts auth users whose email is in the allowlist. If the count is > 0,
- * additional sign-ups are refused.
+ * Cherche chaque e-mail autorisé directement (`filter` de l'API Admin, absent
+ * du client JS), sans parcourir la liste des comptes. Au moindre doute (API en
+ * erreur), répond oui : l'inscription reste fermée.
  */
 export async function hasAdmin(): Promise<boolean> {
   const allow = getAdminEmails();
   if (allow.length === 0) return false;
-  const admin = supabaseAdmin();
-  // Use the Admin API to list users (cheap on a single-admin install).
-  const { data, error } = await admin.auth.admin.listUsers({ page: 1, perPage: 200 });
-  if (error || !data) return false;
-  return data.users.some((u) => u.email && allow.includes(u.email.toLowerCase()));
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY ?? "";
+  try {
+    const found = await Promise.all(
+      allow.map(async (email) => {
+        const res = await fetch(
+          `${url}/auth/v1/admin/users?page=1&per_page=50&filter=${encodeURIComponent(email)}`,
+          { headers: { apikey: key, Authorization: `Bearer ${key}` }, cache: "no-store" },
+        );
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const { users } = (await res.json()) as { users: { email?: string }[] };
+        // `filter` cherche « contient » : on garde l'adresse exacte.
+        return users.some((u) => u.email?.toLowerCase() === email);
+      }),
+    );
+    return found.includes(true);
+  } catch (e) {
+    console.error("[authGuard] hasAdmin", e);
+    return true;
+  }
 }
