@@ -7,11 +7,10 @@
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "cosmecheck-admin" }],
   "images": { "binding": "IMAGES" },
-  "workers_dev": true,
+  "workers_dev": false,
   "preview_urls": false,
   "observability": { "enabled": true },
-  // À la bascule : décommenter, et passer workers_dev à false.
-  // "routes": [{ "pattern": "admin.cosme-check.com", "custom_domain": true }],
+  "routes": [{ "pattern": "admin.cosme-check.com", "custom_domain": true }],
   "vars": {
     "BETA_MAIN_APP_URL": "https://www.cosme-check.com"
   }
