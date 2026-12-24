@@ -9,7 +9,7 @@
     "lint": "next lint",
     "type-check": "tsc --noEmit",
     "verifier:gardes": "node scripts/verifier-gardes.mjs",
-    "cf:build": "opennextjs-cloudflare build",
+    "cf:build": "node scripts/avant-cf-build.mjs && opennextjs-cloudflare build",
     "cf:preview": "opennextjs-cloudflare preview",
     "cf:deploy": "opennextjs-cloudflare deploy"
   },
