@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/authGuard";
 import { supabaseAdmin } from "@/lib/supabase";
-import { findEanByWebSearch, isValidGtin } from "@/lib/eanWebSearch";
+import { findEanByWebSearch, isValidGtin, type EanWebResult } from "@/lib/eanWebSearch";
 import type { WebProductRow } from "@/lib/queries/webProducts";
 
 export type FindResult =
@@ -64,7 +64,12 @@ export async function findAndPromote(id: string): Promise<FindResult> {
   const row = await loadPending(id);
   if (!row) return { ok: false, error: "Produit introuvable ou déjà traité." };
 
-  const found = await findEanByWebSearch(row.brand, row.name);
+  let found: EanWebResult | null;
+  try {
+    found = await findEanByWebSearch(row.brand, row.name);
+  } catch (e) {
+    return { ok: false, error: e instanceof Error ? e.message : "La recherche a échoué." };
+  }
   if (!found) {
     return { ok: false, error: "Aucun EAN fiable trouvé. Essaie une saisie manuelle." };
   }
