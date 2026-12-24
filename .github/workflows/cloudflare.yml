@@ -1,9 +1,8 @@
 name: Déploiement Cloudflare
 
 # Remplace le déploiement automatique de Vercel : un push sur main met en ligne.
+# Lancé à la main seulement : la mise en ligne au push est faite par la tâche Windows « Hermes\sites ».
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 concurrency:
