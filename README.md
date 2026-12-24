@@ -126,41 +126,13 @@ Si tu déploies sur un nouveau projet Supabase, applique-les via Studio → SQL 
 
 ---
 
-## Déployer sur Vercel
+## Mise en ligne (Cloudflare)
 
-### 1. Créer le repo GitHub et push
+L'admin vit sur le Worker Cloudflare `cosmecheck-admin` (`wrangler.jsonc`), à l'adresse `admin.cosme-check.com`.
 
-```bash
-cd d:/MesApps/deploy/CosmeCheckAdmin
-git add .
-git commit -m "feat: initial CosmetWiki admin dashboard"
-git remote add origin git@github.com:<your-user>/cosmecheck-admin.git
-git branch -M main
-git push -u origin main
-```
-
-### 2. Importer dans Vercel
-
-1. Vercel Dashboard → **Add New… → Project** → import du repo
-2. Framework: **Next.js** (auto-détecté)
-3. **Environment Variables** — copier-coller :
-
-| Name | Value |
-|---|---|
-| `NEXT_PUBLIC_SUPABASE_URL` | `https://rogesnduejmqpxolhbif.supabase.co` |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | _(ton anon key)_ |
-| `SUPABASE_SERVICE_ROLE_KEY` | _(ton service_role key)_ |
-| `ADMIN_EMAILS` | `brianbiendou@gmail.com` |
-| `NEXT_PUBLIC_SITE_URL` | `https://<ton-projet>.vercel.app` |
-| `NEXT_PUBLIC_COSMECHECK_URL` | `https://www.cosme-check.com` |
-
-4. **Deploy**
-
-### 3. (Optionnel) Domaine custom
-
-- Vercel → ton projet → **Domains** → ajoute `admin.cosme-check.com`
-- DNS : CNAME `admin` → `cname.vercel-dns.com`
-- Mets à jour `NEXT_PUBLIC_SITE_URL` avec le nouveau domaine
+- Un push sur `main` suffit : la tâche Windows « Hermes\sites » construit et met en ligne toutes les 10 minutes, PC allumé.
+- Construction : `npm run cf:build`, avec les variables `NEXT_PUBLIC_*` dans l'environnement et aucun fichier `.env` dans le dossier.
+- Les autres clés (`SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_EMAILS`, `OPENAI_API_KEY`…) sont des secrets du Worker : `npx wrangler secret put <NOM>`.
 
 ---
 

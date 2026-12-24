@@ -7,7 +7,7 @@ import { addExpense, type AddExpenseInput } from "./actions";
 
 const CATEGORIES = [
   { value: "subscription", label: "Abonnement" },
-  { value: "infra", label: "Infra (Supabase, Vercel…)" },
+  { value: "infra", label: "Infra (Supabase, Cloudflare…)" },
   { value: "provision", label: "Provision (prépayé OpenAI…)" },
   { value: "store", label: "Store (Google/Apple)" },
   { value: "ai", label: "IA (autre)" },
