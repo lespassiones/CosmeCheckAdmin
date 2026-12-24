@@ -1,3 +1,4 @@
+import { getAdminUser } from '@/lib/authGuard'
 import { NextResponse } from 'next/server'
 import { supabaseAdmin } from '@/lib/supabase'
 
@@ -9,6 +10,7 @@ import { supabaseAdmin } from '@/lib/supabase'
  * overrides, tier changes, suspensions, deletions, resets.
  */
 export async function GET() {
+  if (!(await getAdminUser())) return NextResponse.json({ error: 'Non autorisé' }, { status: 401 })
   try {
     const sb = supabaseAdmin()
 

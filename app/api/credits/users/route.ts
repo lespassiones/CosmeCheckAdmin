@@ -1,3 +1,4 @@
+import { getAdminUser } from '@/lib/authGuard'
 import { NextResponse } from 'next/server'
 import { supabaseAdmin } from '@/lib/supabase'
 
@@ -8,6 +9,7 @@ import { supabaseAdmin } from '@/lib/supabase'
  * figures come from the canonical cosme_check_admin_users_overview() RPC.
  */
 export async function GET() {
+  if (!(await getAdminUser())) return NextResponse.json({ error: 'Non autorisé' }, { status: 401 })
   try {
     const sb = supabaseAdmin()
 
