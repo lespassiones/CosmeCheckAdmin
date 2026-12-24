@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/authGuard";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -46,6 +47,7 @@ export async function generateMetadata(
 export default async function UserDetailPage(
   { params }: { params: Promise<{ id: string }> },
 ) {
+  await requireAdmin();
   const { id } = await params;
 
   return (

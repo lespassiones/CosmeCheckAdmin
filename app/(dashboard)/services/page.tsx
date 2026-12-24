@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/authGuard";
 import { PageHeader } from "@/components/PageHeader";
 import { listExternalServices } from "@/lib/queries/services";
 import { ServicesTable } from "./ServicesTable";
@@ -6,6 +7,7 @@ export const metadata = { title: "Services annexes" };
 export const dynamic = "force-dynamic";
 
 export default async function ServicesPage() {
+  await requireAdmin();
   const services = await listExternalServices();
   const monthly = services
     .filter((s) => s.billing === "paid" && s.active)

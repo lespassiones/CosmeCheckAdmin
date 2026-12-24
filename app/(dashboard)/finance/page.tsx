@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/authGuard";
 import { Wallet, Repeat, Layers, PiggyBank } from "lucide-react";
 import { PageHeader, SectionHeader } from "@/components/PageHeader";
 import { StatCard } from "@/components/StatCard";
@@ -12,6 +13,7 @@ export const dynamic = "force-dynamic";
 const eur = (n: number) => `${n.toFixed(2)} €`;
 
 export default async function FinancePage() {
+  await requireAdmin();
   const [ov, expenses] = await Promise.all([fetchFinanceOverview(), listExpenses()]);
 
   return (

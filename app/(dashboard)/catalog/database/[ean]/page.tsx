@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/authGuard";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -27,6 +28,7 @@ export default async function CatalogProductDetail({
 }: {
   params: Promise<{ ean: string }>;
 }) {
+  await requireAdmin();
   const { ean } = await params;
   const detail = await fetchCatalogProduct(decodeURIComponent(ean));
   if (!detail) notFound();

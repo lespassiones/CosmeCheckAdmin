@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/authGuard";
 import { Suspense } from "react";
 import Link from "next/link";
 import {
@@ -55,6 +56,7 @@ export default async function CatalogIngredientsPage({
 }: {
   searchParams?: Promise<SearchParams>;
 }) {
+  await requireAdmin();
   const params = (await searchParams) ?? {};
   const search = (params.q ?? "").trim();
   const view = parseView(params.view);

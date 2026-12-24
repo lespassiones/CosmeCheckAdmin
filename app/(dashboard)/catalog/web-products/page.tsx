@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/authGuard";
 import { Suspense } from "react";
 import { Globe, PackageCheck, FolderTree, Inbox } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
@@ -15,7 +16,8 @@ import { WebProductCard } from "./WebProductCard";
 export const metadata = { title: "Produits web" };
 export const dynamic = "force-dynamic";
 
-export default function WebProductsPage() {
+export default async function WebProductsPage() {
+  await requireAdmin();
   return (
     <div>
       <PageHeader

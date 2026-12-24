@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/authGuard";
 import { Suspense } from "react";
 import {
   Users,
@@ -20,7 +21,8 @@ import { AiHealthChecks } from "./AiHealthChecks";
 export const metadata = { title: "Vue d'ensemble" };
 export const dynamic = "force-dynamic";
 
-export default function OverviewPage() {
+export default async function OverviewPage() {
+  await requireAdmin();
   return (
     <>
       <PageHeader

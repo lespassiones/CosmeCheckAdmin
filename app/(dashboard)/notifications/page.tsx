@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/authGuard";
 import { PageHeader, SectionHeader } from "@/components/PageHeader";
 import { listNotifCampaigns, getNotifScenarios } from "@/lib/queries/notifications";
 import { NotificationComposer } from "./NotificationComposer";
@@ -16,6 +17,7 @@ function fmtDate(iso: string | null): string {
 }
 
 export default async function NotificationsPage() {
+  await requireAdmin();
   const [campaigns, scenarios] = await Promise.all([listNotifCampaigns(100), getNotifScenarios()]);
 
   return (

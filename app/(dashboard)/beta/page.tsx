@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/authGuard";
 import { PageHeader, SectionHeader } from "@/components/PageHeader";
 import { supabaseAdmin } from "@/lib/supabase";
 import { BetaLaunchPanel } from "./BetaLaunchPanel";
@@ -87,6 +88,7 @@ async function getRecent(): Promise<BetaTesterView[]> {
 }
 
 export default async function BetaPage() {
+  await requireAdmin();
   const [stats, recent] = await Promise.all([getStats(), getRecent()]);
 
   return (

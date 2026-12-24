@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/authGuard";
 import { Suspense } from "react";
 import { Activity, Sparkles, ScanLine, ShieldCheck, MessageCircle } from "lucide-react";
 import { PageHeader, SectionHeader } from "@/components/PageHeader";
@@ -54,6 +55,7 @@ export default async function ActivityPage({
 }: {
   searchParams?: Promise<{ page?: string }>;
 }) {
+  await requireAdmin();
   const page = Math.max(1, Number((await searchParams)?.page) || 1);
   return (
     <>

@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/authGuard";
 import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -92,6 +93,7 @@ async function CatalogStatsBar() {
 }
 
 export default async function CatalogDatabasePage({ searchParams }: { searchParams: SP }) {
+  await requireAdmin();
   const sp = (await searchParams) ?? {};
   const one = (v: string | undefined) => (v && v.length ? v : undefined);
 

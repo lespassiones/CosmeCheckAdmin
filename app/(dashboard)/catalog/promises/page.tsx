@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/authGuard";
 import Link from "next/link";
 import { ScrollText, Boxes } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
@@ -11,6 +12,7 @@ export const metadata = { title: "Analyses de promesse" };
 export const dynamic = "force-dynamic";
 
 export default async function PromisesPage() {
+  await requireAdmin();
   const [stats, rows] = await Promise.all([fetchPromiseStats(), listPromiseAnalyses(100)]);
 
   return (

@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/authGuard";
 import { Suspense } from "react";
 import Link from "next/link";
 import {
@@ -44,6 +45,7 @@ export default async function SecurityPage({
 }: {
   searchParams?: Promise<SearchParams>;
 }) {
+  await requireAdmin();
   const params = (await searchParams) ?? {};
   const routeFilter = (params.route ?? "").trim();
 

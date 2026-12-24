@@ -13,6 +13,7 @@
  * is not authenticated or not in the allowlist.
  */
 import "server-only";
+import { cache } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { supabaseServer, supabaseAdmin } from "./supabase";
@@ -33,19 +34,22 @@ export function isAdminEmail(email: string | null | undefined): boolean {
 /**
  * Returns the current admin session, or null. Doesn't redirect.
  * Use this in pages that need optional auth info.
+ * `cache` : le layout et la page partagent la même vérification dans un rendu.
  */
-export async function getAdminUser(): Promise<{ id: string; email: string } | null> {
+export const getAdminUser = cache(async (): Promise<{ id: string; email: string } | null> => {
   const cookieStore = await cookies();
   const sb = supabaseServer(cookieStore);
   const { data } = await sb.auth.getUser();
   const user = data.user;
   if (!user || !isAdminEmail(user.email)) return null;
   return { id: user.id, email: user.email ?? "" };
-}
+});
 
 /**
  * Redirects to /auth/sign-in if no valid admin session. Call this at the
  * top of every protected page (Server Components only — never in client).
+ * Le layout ne suffit PAS : Next rend la page en parallèle du layout, une page
+ * sans cet appel envoie donc ses données à un visiteur anonyme.
  */
 export async function requireAdmin(): Promise<{ id: string; email: string }> {
   const admin = await getAdminUser();

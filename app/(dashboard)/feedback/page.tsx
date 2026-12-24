@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/authGuard";
 import { Suspense } from "react";
 import Link from "next/link";
 import { MessageSquare, Star, Mail, MessageCircle } from "lucide-react";
@@ -38,6 +39,7 @@ function normaliseRating(raw: string | undefined): 1 | 2 | 3 | 4 | 5 | null {
 }
 
 export default async function FeedbackPage({ searchParams }: { searchParams: SearchParams }) {
+  await requireAdmin();
   const sp = await searchParams;
   const kind = normaliseKind(sp.kind);
   const rating = normaliseRating(sp.rating);

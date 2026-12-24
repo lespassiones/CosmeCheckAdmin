@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/authGuard";
 import { Suspense } from "react";
 import Link from "next/link";
 import { Users, Search, ShieldOff } from "lucide-react";
@@ -26,6 +27,7 @@ export default async function UsersPage({
 }: {
   searchParams?: Promise<SearchParams>;
 }) {
+  await requireAdmin();
   const params = (await searchParams) ?? {};
   const search = (params.q ?? "").trim();
   const page = Math.max(1, Number(params.page) || 1);

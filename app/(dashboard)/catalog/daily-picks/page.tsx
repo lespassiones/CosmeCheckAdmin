@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/authGuard";
 import { Suspense } from "react";
 import Link from "next/link";
 import { Lightbulb, BrainCircuit, CalendarCheck2, ChevronDown } from "lucide-react";
@@ -31,6 +32,7 @@ export default async function DailyPicksPage({
 }: {
   searchParams?: Promise<SearchParams>;
 }) {
+  await requireAdmin();
   const params = (await searchParams) ?? {};
   const view = parseView(params.view);
 

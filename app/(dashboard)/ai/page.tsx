@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/authGuard";
 import { Suspense } from "react";
 import {
   Coins,
@@ -35,6 +36,7 @@ function formatPercent(n: number): string {
 }
 
 export default async function AiPage() {
+  await requireAdmin();
   // Autonome : synchronise les coûts réels depuis OpenAI si périmé (no-op sans clé).
   await ensureFreshCosts();
   return (

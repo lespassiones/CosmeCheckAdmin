@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/authGuard";
 import { CreditCard, Users, Hourglass, Store } from "lucide-react";
 import { PageHeader, SectionHeader } from "@/components/PageHeader";
 import { StatCard } from "@/components/StatCard";
@@ -23,6 +24,7 @@ const STORE_LABEL: Record<string, string> = {
 };
 
 export default async function BillingPage() {
+  await requireAdmin();
   const ov = await fetchBillingOverview();
 
   return (

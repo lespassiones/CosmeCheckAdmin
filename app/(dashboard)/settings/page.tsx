@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/authGuard";
 import { PageHeader, SectionHeader } from "@/components/PageHeader";
 import { supabaseAdmin } from "@/lib/supabase";
 import { fetchAiKpis } from "@/lib/queries/ai";
@@ -38,6 +39,7 @@ async function getConfig(): Promise<AppConfig> {
 }
 
 export default async function SettingsPage() {
+  await requireAdmin();
   const [config, kpis] = await Promise.all([getConfig(), fetchAiKpis()]);
 
   const dailyOver =

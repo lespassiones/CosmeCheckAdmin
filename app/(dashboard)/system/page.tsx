@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/authGuard";
 import { Suspense } from "react";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -76,7 +77,8 @@ async function readNextVersion(): Promise<string> {
 
 const LARGE_TABLE_THRESHOLD_BYTES = 100 * 1024 * 1024;
 
-export default function SystemPage() {
+export default async function SystemPage() {
+  await requireAdmin();
   return (
     <>
       <SectionHeader

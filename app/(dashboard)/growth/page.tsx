@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/authGuard";
 import Link from "next/link";
 import { ScanLine, Repeat, MessageSquare, Coins, Crown, Sparkles, Users } from "lucide-react";
 import { PageHeader, SectionHeader } from "@/components/PageHeader";
@@ -97,6 +98,7 @@ export default async function GrowthPage({
 }: {
   searchParams: Promise<{ days?: string }>;
 }) {
+  await requireAdmin();
   const sp = await searchParams;
   const days = [7, 30, 90, 0].includes(Number(sp.days)) ? Number(sp.days) : 30;
   const g = await fetchGrowth(days);

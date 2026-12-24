@@ -1,3 +1,4 @@
+import { requireAdmin } from '@/lib/authGuard'
 import { PageHeader } from '@/components/PageHeader'
 import { supabaseAdmin } from '@/lib/supabase'
 import CreditsPageClient from './CreditsPageClient'
@@ -25,6 +26,7 @@ async function getTiers(): Promise<CreditTier[]> {
 }
 
 export default async function CreditsPage() {
+  await requireAdmin();
   const initialTiers = await getTiers()
 
   return (
