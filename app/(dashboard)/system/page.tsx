@@ -1,7 +1,6 @@
 import { requireAdmin } from "@/lib/authGuard";
 import { Suspense } from "react";
-import { readFile } from "node:fs/promises";
-import path from "node:path";
+import { version as nextPackageVersion } from "next/package.json";
 import {
   AlertTriangle,
   Clock,
@@ -61,18 +60,6 @@ function describeCron(expr: string): string {
     }
   }
   return "Cron personnalisé";
-}
-
-async function readNextVersion(): Promise<string> {
-  try {
-    const pkgPath = path.join(process.cwd(), "package.json");
-    const raw = await readFile(pkgPath, "utf8");
-    const pkg = JSON.parse(raw) as { dependencies?: Record<string, string> };
-    const v = pkg.dependencies?.next?.replace(/^[\^~]/, "");
-    return v ? `Next.js ${v}` : "Next.js 15";
-  } catch {
-    return "Next.js 15";
-  }
 }
 
 const LARGE_TABLE_THRESHOLD_BYTES = 100 * 1024 * 1024;
@@ -398,7 +385,7 @@ async function EnvironmentGrid() {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "—";
   const nodeVersion = process.version;
   const nodeEnv = process.env.NODE_ENV ?? "—";
-  const nextVersion = await readNextVersion();
+  const nextVersion = `Next.js ${nextPackageVersion}`;
   return (
     <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
       <EnvCell icon={Database} label="Supabase URL" value={supabaseUrl} mono />
