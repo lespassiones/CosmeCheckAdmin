@@ -27,6 +27,12 @@ const PRICING: Record<string, PriceRow> = {
   "gpt-4o": { in: 2.5, out: 10 },
   "gpt-4o-search-preview": { in: 2.5, out: 10, webFeePerCall: 0.035 },
   "mistral-small-latest": { in: 0.2, out: 0.6 },
+  // Claude, clé de secours quand OpenAI ne répond plus. Recherche web : 10 $ les 1000,
+  // l'appli note dans le nom du modèle combien de recherches l'appel a faites.
+  "claude-sonnet-5-5": { in: 2, out: 10 },
+  "claude-sonnet-5-5+web_search": { in: 2, out: 10, webFeePerCall: 0.01 },
+  "claude-sonnet-5-5+web_search_x2": { in: 2, out: 10, webFeePerCall: 0.02 },
+  "claude-sonnet-5": { in: 2, out: 10 }, // reprend une demande que Sonnet 5.5 décline
 };
 const DEFAULT_PRICE: PriceRow = PRICING["gpt-4o-mini"];
 
