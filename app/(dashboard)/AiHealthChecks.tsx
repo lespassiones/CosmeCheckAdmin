@@ -19,7 +19,7 @@ const PROVIDERS: CardConfig[] = [
   {
     provider: "openai",
     label: "OpenAI",
-    hint: "gpt-4o-mini",
+    hint: "gpt-6-luna",
     run: pingOpenAi,
   },
   {

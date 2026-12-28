@@ -56,7 +56,9 @@ async function openaiWebSearch(
         Authorization: `Bearer ${key}`,
       },
       body: JSON.stringify({
-        model: "gpt-4o-mini",
+        model: "gpt-6-luna",
+        // GPT-6 réfléchit : « low » trouve le bon code, au même prix que GPT-4o mini.
+        reasoning: { effort: "low" },
         instructions: system,
         input: userMsg,
         tools: [{ type: "web_search", search_context_size: "medium" }],

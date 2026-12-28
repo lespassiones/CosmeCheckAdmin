@@ -39,7 +39,10 @@ async function callChatCompletions(opts: {
       },
       body: JSON.stringify({
         model: opts.model,
-        max_tokens: MAX_TOKENS,
+        // GPT-6 refuse max_tokens, et réfléchirait avant de répondre.
+        ...(opts.provider === "openai"
+          ? { max_completion_tokens: MAX_TOKENS, reasoning_effort: "none" }
+          : { max_tokens: MAX_TOKENS }),
         messages: [{ role: "user", content: PROMPT }],
       }),
       signal: controller.signal,
@@ -103,7 +106,7 @@ export async function pingOpenAi(): Promise<AiPingResult> {
     provider: "openai",
     endpoint: "https://api.openai.com/v1/chat/completions",
     apiKey: key,
-    model: "gpt-4o-mini",
+    model: "gpt-6-luna",
   });
 }
 

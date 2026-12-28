@@ -4,7 +4,7 @@
  * Everything here is SERVER-ONLY and runs with supabaseAdmin (service_role),
  * so we bypass RLS and read across all users without auth context.
  *
- * The token-cost calibration (gpt-4o-mini-ish $/M tokens) matches what is
+ * The token-cost calibration (prix OpenAI relevés le 28/12/2026) matches what is
  * used on the Vue d'ensemble page — keep both in sync if pricing changes.
  */
 import "server-only";
@@ -14,14 +14,18 @@ import type { DailySeriesPoint } from "@/lib/queries/overview";
 /**
  * Tarifs par modèle ($/1M tokens) + frais de recherche web PAR APPEL.
  *
- * Point clé : les modèles `*-search-preview` facturent un frais de recherche web
- * FIXE par appel (≈ $27,5 / 1000 appels en contexte "medium"), EN PLUS des
- * tokens. C'est ce frais, longtemps invisible (appels non loggés), qui faisait
- * sous-estimer le coût d'un facteur ~15. On l'ajoute désormais par ligne.
+ * Point clé : la recherche web se paie À L'APPEL, en plus des tokens. Le journal
+ * la note au bout du modèle : `gpt-6-luna+web_search`, ou `+web_search_x2` pour
+ * deux recherches (0,01 $ chacune). Les anciens `*-search-preview` avaient un
+ * frais fixe plus élevé, gardé ici pour les lignes d'avant septembre 2026.
  */
 type PriceRow = { in: number; out: number; webFeePerCall?: number };
 
 const PRICING: Record<string, PriceRow> = {
+  "gpt-6-luna": { in: 0.1, out: 0.5 },
+  "gpt-6.1-terra": { in: 1, out: 5 },
+  "gpt-5.4-mini": { in: 0.75, out: 4.5 },
+  "gpt-4.1": { in: 2, out: 8 },
   "gpt-4o-mini": { in: 0.15, out: 0.6 },
   "gpt-4o-mini-search-preview": { in: 0.15, out: 0.6, webFeePerCall: 0.0275 },
   "gpt-4o": { in: 2.5, out: 10 },
@@ -30,11 +34,10 @@ const PRICING: Record<string, PriceRow> = {
   // Claude, clé de secours quand OpenAI ne répond plus. Recherche web : 10 $ les 1000,
   // l'appli note dans le nom du modèle combien de recherches l'appel a faites.
   "claude-sonnet-5-5": { in: 2, out: 10 },
-  "claude-sonnet-5-5+web_search": { in: 2, out: 10, webFeePerCall: 0.01 },
-  "claude-sonnet-5-5+web_search_x2": { in: 2, out: 10, webFeePerCall: 0.02 },
   "claude-sonnet-5": { in: 2, out: 10 }, // reprend une demande que Sonnet 5.5 décline
 };
 const DEFAULT_PRICE: PriceRow = PRICING["gpt-4o-mini"];
+const WEB_SEARCH_FEE = 0.01;
 
 /** Modèle effectif d'une ligne : la colonne `model` si présente, sinon déduit. */
 function resolveModel(
@@ -58,11 +61,14 @@ export type CostRow = {
 export function rowCost(row: CostRow): number {
   const m = resolveModel(row.model, row.provider);
   if (m === null) return 0;
-  const p = PRICING[m] ?? DEFAULT_PRICE;
+  const [base, recherche] = m.split("+web_search");
+  const recherches = recherche === undefined ? 0 : Number(recherche.slice(2) || 1);
+  const p = PRICING[base] ?? DEFAULT_PRICE;
   return (
     ((row.tokens_in ?? 0) / 1_000_000) * p.in
     + ((row.tokens_out ?? 0) / 1_000_000) * p.out
     + (p.webFeePerCall ?? 0)
+    + recherches * WEB_SEARCH_FEE
   );
 }
 
