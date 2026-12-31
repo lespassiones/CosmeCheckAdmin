@@ -21,6 +21,7 @@ import {
   TrendingUp,
   ShieldCheck,
   Boxes,
+  Target,
   LogOut,
   Menu,
   X,
@@ -39,6 +40,7 @@ type NavItem = {
 const NAV: NavItem[] = [
   { href: "/", label: "Vue d'ensemble", icon: LayoutDashboard },
   { href: "/growth", label: "Croissance", icon: TrendingUp },
+  { href: "/offre", label: "Nouvelle offre", icon: Target },
   { href: "/users", label: "Utilisateurs", icon: Users },
   { href: "/activity", label: "Activité", icon: Activity },
   { href: "/feedback", label: "Retours", icon: MessageSquare },
@@ -90,7 +92,7 @@ export function Sidebar({ adminEmail }: { adminEmail: string }) {
       </Link>
 
       {/* Nav */}
-      <nav className="flex-1 flex flex-col gap-1 mt-2">
+      <nav className="-mx-1 mt-2 flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto px-1 scrollbar-thin">
         {NAV.map(({ href, label, icon: Icon, badge }) => {
           const active = isActive(pathname, href);
           return (
