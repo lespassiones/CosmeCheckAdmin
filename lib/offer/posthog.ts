@@ -213,7 +213,11 @@ from events where event = 'Application Installed' and ${where({ ...s, since, unt
 export type Health = { last: string | null; refused: number };
 /** La mesure marche-t-elle ? `refused` : valeurs arrivées sous la forme « ? », donc une faute dans le code de l'appli. */
 export async function readHealth(ask: Ask, s: Scope): Promise<Health> {
-  const props = ["source", "screen", "step", "level", "gem", "guess", "how", "choice", "where", "granted", "count", "free", "action", "kind", "plan", "trial"];
+  const props = [
+    "source", "screen", "step", "level", "gem", "guess", "how", "choice", "where", "granted", "count", "free", "action", "kind", "plan", "trial",
+    // Depuis la 1.0.12 : les remplaçants, les objectifs, les messages.
+    "place", "case", "via", "last", "title", "from", "state", "block", "message", "position", "undone", "other", "first",
+  ];
   const [r] = await ask(`select count() as n, toString(toTimeZone(max(timestamp), 'UTC')) as last,
   countIf(${props.map((p) => `toString(properties.${p}) = '?'`).join(" or ")}) as refused
 from events where ${where(s)}`);

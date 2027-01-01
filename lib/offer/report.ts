@@ -309,6 +309,7 @@ export const SOURCE_LABEL: Record<string, string> = {
   compat: "Carte « pour toi » fermée",
   routine: "Remplacer la routine",
   goals: "Ses objectifs",
+  goal_products: "Produits trouvés pour ses objectifs",
   coach: "Question à Perle",
   promise: "Promesse en détail",
   compare: "Comparer deux produits",
