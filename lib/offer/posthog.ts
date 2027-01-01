@@ -20,8 +20,13 @@ export type Scope = { offer: number | null; since: string; until: string | null;
 const UUID = /^[0-9a-f-]{36}$/;
 const day = (iso: string) => new Date(iso).toISOString().slice(0, 19).replace("T", " ");
 
-/** L'émulateur se déclare ; les robots de Google et d'Apple ont un réseau à Chicago et un téléphone réglé ailleurs. */
-const REAL = `coalesce(toString(properties.$is_emulator), 'false') != 'true'
+/**
+ * L'émulateur se déclare, mais un Honor 8X se déclare aussi : sur Android il faut en plus le nom d'un émulateur
+ * (même règle que `lib/reporting/trial.ts` dans l'appli). Les robots de Google et d'Apple ont un réseau à Chicago
+ * et un téléphone réglé ailleurs.
+ */
+const REAL = `not (coalesce(toString(properties.$is_emulator), 'false') = 'true'
+    and (toString(properties.$os_name) != 'Android' or match(coalesce(toString(properties.$device_name), ''), '(?i)sdk_gphone|google_sdk|sdk built for|emulator')))
   and not (properties.$geoip_time_zone = 'America/Chicago' and properties.$timezone != 'America/Chicago')`;
 
 function where(s: Scope, { byOffer = true } = {}): string {

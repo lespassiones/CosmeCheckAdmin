@@ -32,12 +32,12 @@ export default async function BillingPage() {
       <PageHeader
         title="Abonnements"
         subtitle="Abonnés premium réels : liste depuis la base (webhook RevenueCat), détail plan/essai depuis RevenueCat."
-        info="La liste vient de user_profiles (tier premium), tenue à jour en temps réel par le webhook RevenueCat (achat, renouvellement, annulation). Le détail (mensuel/annuel, essai en cours, échéance, store) est lu en direct chez RevenueCat pour chaque abonné. « Essai » = période d'essai 3 jours en cours : la conversion en paiement se fait à l'échéance si l'utilisateur n'annule pas."
+        info="La liste vient de user_profiles (tier premium), tenue à jour en temps réel par le webhook RevenueCat (achat, renouvellement, annulation). Le détail (mensuel/annuel, essai en cours, échéance, store) est lu en direct chez RevenueCat pour chaque abonné. « Essai » = période d'essai en cours (7 jours depuis le 01/01/2027, 3 avant) : la conversion en paiement se fait à l'échéance si l'utilisateur n'annule pas."
       />
 
       <div className="mb-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatCard label="Abonnés premium" value={ov.premiumCount} hint="tier premium en base" icon={Users} tone="rose" />
-        <StatCard label="En essai" value={ov.trialCount} hint="essai 3 jours en cours" icon={Hourglass} tone="amber" />
+        <StatCard label="En essai" value={ov.trialCount} hint="essai gratuit en cours" icon={Hourglass} tone="amber" />
         <StatCard
           label="Payants"
           value={ov.premiumCount - ov.trialCount}
