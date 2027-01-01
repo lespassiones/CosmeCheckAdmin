@@ -23,11 +23,13 @@ const day = (iso: string) => new Date(iso).toISOString().slice(0, 19).replace("T
 /**
  * L'émulateur se déclare, mais un Honor 8X se déclare aussi : sur Android il faut en plus le nom d'un émulateur
  * (même règle que `lib/reporting/trial.ts` dans l'appli). Les robots de Google et d'Apple ont un réseau à Chicago
- * et un téléphone réglé ailleurs.
+ * et un téléphone réglé ailleurs. Les examinateurs d'Apple se connectent de Cupertino et de deux villes voisines :
+ * 20 iPhone en 120 jours, aucun achat. Le 01/01/2027, l'un d'eux fixait le jour J avant toute vraie personne.
  */
 const REAL = `not (coalesce(toString(properties.$is_emulator), 'false') = 'true'
     and (toString(properties.$os_name) != 'Android' or match(coalesce(toString(properties.$device_name), ''), '(?i)sdk_gphone|google_sdk|sdk built for|emulator')))
-  and not (properties.$geoip_time_zone = 'America/Chicago' and properties.$timezone != 'America/Chicago')`;
+  and not (properties.$geoip_time_zone = 'America/Chicago' and properties.$timezone != 'America/Chicago')
+  and not (toString(properties.$os_name) != 'Android' and coalesce(toString(properties.$geoip_city_name), '') in ('Cupertino', 'Sunnyvale', 'San Jose'))`;
 
 function where(s: Scope, { byOffer = true } = {}): string {
   const team = s.team.filter((id) => UUID.test(id)).map((id) => `'${id}'`).join(", ");
